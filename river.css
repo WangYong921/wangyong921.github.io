@@ -86,10 +86,24 @@ h2:after{margin:0;background:var(--line)}
 #more{margin-top:4px}
 .project{border-left:3px solid var(--link);padding:2px 0 3px 22px}
 .project p{max-width:850px}
-footer>div{display:flex;flex-wrap:wrap;gap:5px 22px}
+.award-group{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:baseline;gap:15px}
+.award-group+.award-group{border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+.award-group h3{margin:0;color:var(--link);font-size:17px;line-height:1.55;font-weight:650;font-variant-numeric:tabular-nums}
+.award-group h3 time{font-size:20px;line-height:1.2;color:inherit}
+.award-group .honors li{display:block;position:relative;padding-left:17px}
+:root[data-lang=en] .award-group .honors li{text-wrap:pretty}
+.award-term{white-space:nowrap}
+.award-group .honors li+li{margin-top:8px}
+.award-group .honors li:before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;background:var(--orange);border-radius:50%}
+.issuer{display:inline-block;font-size:.94em;color:var(--muted)}
+.issuer:before{content:"·";padding:0 9px}
 footer a{display:inline-flex}
 footer>a{flex:none}
-.credit a{gap:3px}
+@media(max-width:940px){
+ .award-group{grid-template-columns:64px minmax(0,1fr);gap:10px}
+ .issuer{display:block;margin-top:1px}
+ .issuer:before{content:none}
+}
 #story{padding:0;width:min(1070px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:21px;overscroll-behavior:contain}
 #story::backdrop{background:#051f2db3;backdrop-filter:blur(10px)}
 .story-shell{padding:24px 36px 26px;background:radial-gradient(ellipse at 82% 55%,var(--mist),transparent 58%),var(--paper)}
@@ -211,7 +225,11 @@ footer>a{flex:none}
  .pub .venue,.pub .by{font-size:15px}.pub h3{font-size:17.5px}
  .pub .thumb{max-height:246px}.project{padding-left:15px}
  footer{align-items:flex-start;font-size:13.5px}
- .credit a{gap:0}
+ .award-group{grid-template-columns:1fr;gap:8px}
+ .award-group h3,.award-group h3 time{font-size:16px}
+ .award-group+.award-group{margin-top:14px;padding-top:14px}
+ .award-group .honors li{padding-left:14px}
+ .award-group .honors li+li{margin-top:7px}
  .story-shell{padding:12px 16px 14px}
  .story-controls button{width:35px;height:35px}
  #clock{font-size:14px}
